@@ -1,0 +1,1 @@
+Check out the [quick start guide](https://github.com/techcrunch/wp-async-task#quick-start) on the main page to see a high-level overview of basic usage.
