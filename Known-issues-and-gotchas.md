@@ -1,4 +1,4 @@
-Please check the [issues list](/techcrunch/wp-async-task/issues) for a list of all current known issues.
+Please check the [issues list](/techcrunch/wp-async-task/issues) for a list of all currently known issues.
 
 ## Gotchas
 
