@@ -9,6 +9,8 @@ $logged_in_task  = new JPB_Task( WP_Async_Task::LOGGED_IN  );
 $both_task       = new JPB_Task( WP_Async_Task::BOTH       );
 ```
 
+The default value is `WP_Async_Task::BOTH`.
+
 Of course, you can force one by overriding the constructor:
 
 ```php
