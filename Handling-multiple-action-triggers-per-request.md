@@ -15,25 +15,33 @@ class JPB_Save_Post_Task extends WP_Async_Task {
             throw new Exception( 'Wrong post type' );
         }
         /**
-         * Internally, the library uses a protected property $_body_data to store
-         * request data during a request lifetime, since the actual request doesn't
-         * happen until shutdown. We can use data already stored there in subsequent
-         * runs of the action that triggers requests.
+         * Internally, the library uses a protected property $_body_data
+         * to store request data during a request lifetime, since the
+         * actual request doesn't happen until shutdown. We can use data
+         * already stored there in subsequent runs of the action that
+         * triggers requests.
          */
         $real_data = array(
-            'posts' => ( empty( $this->_body_data['posts'] ) ? array() : $this->_body_data['posts'],
+            'posts' => array(),
         );
+        if ( ! empty( $this->_body_data['posts'] ) ) {
+            $real_data['posts'] = $this->_body_data['posts'];
+        )
         // Store post ids in an array inside the body data
         $real_data['posts'][] = $post->ID;
         return $real_data;
     }
 
     protected function run_action() {
-        $post_ids = array_filter( );
-        array_walk( wp_parse_id_list( $_POST['posts'] ), function( $post_id ) {
+        $post_ids = wp_parse_id_list( $_POST['posts'] );
+        array_walk( $post_ids, function( $post_id ) {
             $post = get_post( $post_id );
             if ( $post ) {
-                do_action( "wp_async_$this->action", $post->ID, $post );
+                do_action(
+                    "wp_async_$this->action",
+                    $post->ID,
+                    $post
+                );
             }
         } );
     }
