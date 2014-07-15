@@ -17,7 +17,7 @@ class JPB_Save_Post_Task extends WP_Async_Task {
         /**
          * Internally, the library uses a protected property $_body_data
          * to store request data during a request lifetime, since the
-         * actual request doesn't happen until shutdown. We can use data
+         * async request doesn't happen until shutdown. We can use data
          * already stored there in subsequent runs of the action that
          * triggers requests.
          */
