@@ -26,7 +26,7 @@ class JPB_Save_Post_Task extends WP_Async_Task {
         );
         if ( ! empty( $this->_body_data['posts'] ) ) {
             $real_data['posts'] = $this->_body_data['posts'];
-        )
+        }
         // Store post ids in an array inside the body data
         $real_data['posts'][] = $post->ID;
         return $real_data;
